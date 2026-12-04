@@ -1,7 +1,7 @@
 package view;
 
 import java.awt.BorderLayout;
-import java.awt.Font;
+
 import java.awt.GridLayout;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -19,7 +19,6 @@ public class TelaInicial extends JFrame {
         setLayout(new BorderLayout());
 
         JLabel titulo = new JLabel("Escolha o tipo de acesso", JLabel.CENTER);
-        titulo.setFont(new Font("SansSerif", Font.BOLD, 18));
         titulo.setBorder(BorderFactory.createEmptyBorder(20, 10, 10, 10));
         add(titulo, BorderLayout.NORTH);
 

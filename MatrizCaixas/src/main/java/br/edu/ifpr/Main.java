@@ -1,7 +1,6 @@
 package br.edu.ifpr;
 
 import java.sql.SQLException;
-import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import jdbc.Conexao;
@@ -23,12 +22,9 @@ public class Main {
         try {
             Conexao.criarTabelas();
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(null,
-                    "Erro ao preparar o banco de dados:\n" + e.getMessage()
-                            + "\n\nVerifique se o MySQL está ligado e se o usuário e a senha da classe Conexao estão certos.",
-                    "Erro", JOptionPane.ERROR_MESSAGE);
             return;
         }
+
         new MatrizDAO().criarMatrizInicial();
         new PerfilDAO().criarPerfisIniciais();
 

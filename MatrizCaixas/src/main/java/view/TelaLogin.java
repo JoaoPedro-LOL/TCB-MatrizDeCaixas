@@ -2,7 +2,7 @@ package view;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
-import java.awt.Font;
+
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -27,7 +27,6 @@ public class TelaLogin extends JFrame {
         setLayout(new BorderLayout());
 
         JLabel titulo = new JLabel("Acesso da Manutenção", JLabel.CENTER);
-        titulo.setFont(new Font("SansSerif", Font.BOLD, 16));
         titulo.setBorder(BorderFactory.createEmptyBorder(15, 10, 5, 10));
         add(titulo, BorderLayout.NORTH);
 

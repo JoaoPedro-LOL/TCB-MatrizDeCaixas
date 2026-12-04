@@ -93,7 +93,7 @@ public class TelaMatriz extends JFrame {
         campoPesquisa.addActionListener(e -> pesquisar());
         botaoLimpar.addActionListener(e -> limparPesquisa());
 
-        //linha 2: botões de configuração (só a Manutenção vê) e botão de voltar
+        // linha 2: botões de configuração (só a Manutenção vê) e botão de voltar
         JPanel linhaBotoes = new JPanel(new FlowLayout(FlowLayout.LEFT));
 
         if (manutencao) {
@@ -119,14 +119,9 @@ public class TelaMatriz extends JFrame {
 
     // ---------- Carregar e desenhar a matriz ---------
 
-    //Busca a matriz e as caixas no banco e desenha a grade
+    // Busca a matriz e as caixas no banco e desenha a grade
     private void carregarMatriz() {
         matriz = matrizDAO.buscar();
-        if (matriz == null) {
-            mostrarErro();
-            return;
-        }
-
         caixas = new Caixa[matriz.getLinhas() + 1][matriz.getColunas() + 1];
         destacadas = new boolean[matriz.getLinhas() + 1][matriz.getColunas() + 1];
 
@@ -210,13 +205,13 @@ public class TelaMatriz extends JFrame {
         painel.add(new JLabel("Linha: " + linha + "     Coluna: " + coluna), BorderLayout.NORTH);
         painel.add(painelCampos, BorderLayout.CENTER);
 
-        //o visitante: só visualiza
+        // o visitante: só visualiza
         if (!manutencao) {
             JOptionPane.showMessageDialog(this, painel, "Caixa", JOptionPane.PLAIN_MESSAGE);
             return;
         }
 
-        //a manutenção: pode salvar ou apagar
+        // a manutenção: pode salvar ou apagar
         String[] opcoes = { "Salvar", "Apagar", "Cancelar" };
         int escolha = JOptionPane.showOptionDialog(this, painel, "Editar caixa",
                 JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, opcoes, opcoes[0]);
@@ -229,15 +224,6 @@ public class TelaMatriz extends JFrame {
     }
 
     private void salvarCaixa(int linha, int coluna, String nome, String informacao) {
-        if (nome.isEmpty() && informacao.isEmpty()) {
-            JOptionPane.showMessageDialog(this,
-                    "Digite um nome ou uma informação, ou use o botão Apagar.");
-            return;
-        }
-        if (nome.length() > 100) {
-            JOptionPane.showMessageDialog(this, "O nome pode ter no máximo 100 caracteres.");
-            return;
-        }
 
         Caixa nova = new Caixa(matriz.getIdMatriz(), linha, coluna, nome, informacao);
 
@@ -245,17 +231,11 @@ public class TelaMatriz extends JFrame {
             caixas[linha][coluna] = nova;
             destacadas[linha][coluna] = false;
             desenharGrade();
-        } else {
-            mostrarErro();
         }
     }
 
     private void apagarCaixa(int linha, int coluna) {
         Caixa caixa = caixas[linha][coluna];
-        if (caixa == null) {
-            JOptionPane.showMessageDialog(this, "Esta caixa já está vazia.");
-            return;
-        }
 
         int resposta = JOptionPane.showConfirmDialog(this,
                 "Apagar os dados da caixa (" + linha + ", " + coluna + ")?",
@@ -268,8 +248,6 @@ public class TelaMatriz extends JFrame {
             caixas[linha][coluna] = null;
             destacadas[linha][coluna] = false;
             desenharGrade();
-        } else {
-            mostrarErro();
         }
     }
 
@@ -316,29 +294,17 @@ public class TelaMatriz extends JFrame {
             return;
         }
 
-        try {
-            int novasLinhas = Integer.parseInt(campoLinhas.getText().trim());
-            int novasColunas = Integer.parseInt(campoColunas.getText().trim());
+        int novasLinhas = Integer.parseInt(campoLinhas.getText().trim());
+        int novasColunas = Integer.parseInt(campoColunas.getText().trim());
 
-            if (!tamanhoValido(novasLinhas) || !tamanhoValido(novasColunas)) {
-                JOptionPane.showMessageDialog(this, "Linhas e colunas devem estar entre 1 e 100.");
-                return;
-            }
+        if (!tamanhoValido(novasLinhas) || !tamanhoValido(novasColunas)) {
+            JOptionPane.showMessageDialog(this, "Linhas e colunas devem estar entre 1 e 100.");
+            return;
+        }
 
-            boolean diminuiu = novasLinhas < matriz.getLinhas() || novasColunas < matriz.getColunas();
-
-            if (matrizDAO.atualizarTamanho(matriz.getIdMatriz(), novasLinhas, novasColunas)) {
-                campoPesquisa.setText("");
-                carregarMatriz();
-                if (diminuiu) {
-                    JOptionPane.showMessageDialog(this,
-                            "Os dados das caixas que ficaram fora da matriz foram mantidos no banco.");
-                }
-            } else {
-                mostrarErro();
-            }
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "Digite apenas números inteiros.");
+        if (matrizDAO.atualizarTamanho(matriz.getIdMatriz(), novasLinhas, novasColunas)) {
+            campoPesquisa.setText("");
+            carregarMatriz();
         }
     }
 
@@ -376,14 +342,6 @@ public class TelaMatriz extends JFrame {
 
         if (perfilDAO.alterarSenha(senha)) {
             JOptionPane.showMessageDialog(this, "Senha alterada com sucesso!");
-        } else {
-            mostrarErro();
         }
-    }
-
-    private void mostrarErro() {
-        JOptionPane.showMessageDialog(this,
-                "Não foi possível acessar o banco de dados. Veja os detalhes no console.",
-                "Erro", JOptionPane.ERROR_MESSAGE);
     }
 }
