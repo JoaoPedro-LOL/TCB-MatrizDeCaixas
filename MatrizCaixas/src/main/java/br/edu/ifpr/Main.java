@@ -2,7 +2,6 @@ package br.edu.ifpr;
 
 import java.sql.SQLException;
 import javax.swing.SwingUtilities;
-import javax.swing.UIManager;
 import jdbc.Conexao;
 import jdbc.MatrizDAO;
 import jdbc.PerfilDAO;
