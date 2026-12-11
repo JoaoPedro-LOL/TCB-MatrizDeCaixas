@@ -11,13 +11,6 @@ import view.TelaInicial;
 public class Main {
     public static void main(String[] args) {
 
-        //deixa as cores dos botões funcionarem em qualquer sistema
-        try {
-            UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
-        } catch (Exception e) {
-            System.out.println("Não foi possível mudar o visual, usando o padrão.");
-        }
-
         //na primeira execução cria as tabelas, a matriz 30x30 e os perfis
         try {
             Conexao.criarTabelas();
